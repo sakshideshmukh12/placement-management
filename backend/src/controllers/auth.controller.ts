@@ -104,14 +104,14 @@ export const login = async (
         role: user.role,
       },
       getJwtSecret(),
-      { expiresIn: "1d", algorithm: "HS256" },
+      { expiresIn: "1h", algorithm: "HS256" },
     );
 
     
 res.status(200).json({
   statusCode: 200,
   token,
-  expiresIn: "1d",
+  expiresIn: "1h",
   tokenType: "Bearer",
   user: {
     name: user.name,

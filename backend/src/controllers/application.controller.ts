@@ -242,8 +242,8 @@ export const changeApplicationStatus = async (
       return;
     }
 
-    await createNotification({
-  userId: application.id,
+  await createNotification({
+  userId: application.userId,
   title: "Application Status Updated",
   message: `Your application status has been updated to ${application.status}.`,
 });

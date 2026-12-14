@@ -136,7 +136,7 @@ export default function ManageStudents() {
     });
 
   const [sortModel, setSortModel] = useState<GridSortModel>([
-    { field: "id", sort: "asc" },
+    { field: "name", sort: "asc" },
   ]);
 
   useEffect(() => {
@@ -219,16 +219,17 @@ export default function ManageStudents() {
     setPaginationModel(nextPaginationModel);
   };
 
-  const handleSortModelChange = (
-    nextSortModel: GridSortModel
-  ): void => {
+const handleSortModelChange = useCallback(
+  (nextSortModel: GridSortModel): void => {
     setSortModel(nextSortModel);
 
     setPaginationModel((previous) => ({
       ...previous,
       page: 0,
     }));
-  };
+  },
+  []
+);
 
   const handleClearFilters = (): void => {
     setSearch("");
